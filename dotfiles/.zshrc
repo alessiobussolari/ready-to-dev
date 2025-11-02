@@ -207,8 +207,8 @@ export BAT_THEME="GitHub"
 # LM Studio CLI
 export PATH="$PATH:/Users/alessiobussolari/.lmstudio/bin"
 
-# PostgreSQL (Postgres.app)
-export PATH="/Applications/Postgres.app/Contents/Versions/13/bin:$PATH"
+# PostgreSQL (Postgres.app) - use "latest" to automatically point to the newest version
+export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
 
 # Homebrew paths (should already be set, but just in case)
 if [[ $(uname -m) == 'arm64' ]]; then

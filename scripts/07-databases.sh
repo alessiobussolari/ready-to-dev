@@ -18,27 +18,29 @@ echo -e "${YELLOW}This script will start and configure database services.${NC}\n
 
 echo -e "${BLUE}[1/4] PostgreSQL${NC}"
 
-# Check if PostgreSQL is installed
-if brew list postgresql@14 &>/dev/null || brew list postgresql@15 &>/dev/null; then
-    echo -e "${GREEN}✓ PostgreSQL found${NC}"
+# Check if Postgres.app is installed
+if [ -d "/Applications/Postgres.app" ]; then
+    echo -e "${GREEN}✓ Postgres.app found${NC}"
 
-    # Determine which version is installed
-    if brew list postgresql@15 &>/dev/null; then
-        PG_VERSION="postgresql@15"
+    # Check if Postgres.app is running
+    if pgrep -q Postgres; then
+        echo -e "${GREEN}✓ Postgres.app is already running${NC}"
     else
-        PG_VERSION="postgresql@14"
+        echo -e "${YELLOW}Starting Postgres.app...${NC}"
+        open -a Postgres
+        sleep 2
+        echo -e "${GREEN}✓ Postgres.app started${NC}"
     fi
 
-    echo -e "${YELLOW}Starting $PG_VERSION...${NC}"
-    brew services start $PG_VERSION || echo -e "${YELLOW}Service may already be running${NC}"
-
-    echo -e "${GREEN}✓ PostgreSQL service started${NC}"
     echo -e "${YELLOW}Connection info:${NC}"
     echo -e "  Host: localhost"
     echo -e "  Port: 5432"
     echo -e "  User: $(whoami)"
+    echo -e "  Versions: 13, 14, 15, 16, 17, 18 (switchable via GUI)"
 else
-    echo -e "${YELLOW}PostgreSQL not found. Skipping...${NC}"
+    echo -e "${YELLOW}⚠ Postgres.app not found${NC}"
+    echo -e "${YELLOW}Please install from: https://postgresapp.com/${NC}"
+    echo -e "${YELLOW}Or download: https://github.com/PostgresApp/PostgresApp/releases/download/v2.9/Postgres-2.9-13-14-15-16-17-18.dmg${NC}"
 fi
 
 echo -e "\n${BLUE}[2/4] Redis${NC}"

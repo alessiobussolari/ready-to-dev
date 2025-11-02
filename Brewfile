@@ -1,71 +1,43 @@
-tap "ai-christianson/ra-aid"
-tap "dopplerhq/cli"
-tap "heroku/brew"
+# ==============================================================================
+# READY-TO-DEV - Minimal Brewfile
+# ==============================================================================
+# This Brewfile contains only explicitly requested packages.
+# Homebrew will automatically install necessary dependencies.
+# Additional utilities and tools are available in Brewfile.optional
+
+# ==============================================================================
+# CORE DEVELOPMENT TOOLS
+# ==============================================================================
+
+brew "git"              # Version control system
+brew "starship"         # Modern shell prompt
+brew "asdf"             # Runtime version manager (or use 'mise' instead)
+
+# ==============================================================================
+# DATABASES & MESSAGE QUEUES
+# ==============================================================================
+
 tap "homebrew/services"
 tap "mongodb/brew"
-tap "puma/puma"
-tap "specstoryai/tap"
-tap "stripe/stripe-cli"
-tap "weaveworks/tap"
-brew "webp"
-brew "ca-certificates"
-brew "asdf"
-brew "autojump"
-brew "bat"
-brew "cmake"
-brew "direnv"
-brew "docker-compose"
-brew "tesseract"
-brew "ffmpeg"
-brew "fzf"
-brew "gawk"
-brew "git"
-brew "git-delta"
-brew "gnupg"
-brew "gradle"
-brew "heroku"
-brew "htop"
-brew "httpie"
-brew "shared-mime-info"
-brew "imagemagick"
-brew "imagemagick@6"
-brew "ios-deploy"
-brew "jq"
-brew "kafka", restart_service: :changed
-brew "kubectx"
-brew "lazydocker"
-brew "lazygit"
-brew "libpq"
-brew "memcached", restart_service: :changed
-brew "optipng"
-brew "overmind"
-brew "pgvector"
-brew "pkgconf"
-brew "postgresql@14"
-brew "postgresql@15"
-brew "protobuf"
-brew "python@3.10"
+
 brew "redis", restart_service: :changed
-brew "rust"
-brew "starship"
-brew "tree"
-brew "vim"
-brew "watchman"
-brew "wget"
-brew "ai-christianson/ra-aid/ra-aid"
-brew "dopplerhq/cli/doppler"
 brew "mongodb/brew/mongodb-community"
-brew "puma/puma/puma-dev"
-brew "specstoryai/tap/specstory"
-brew "stripe/stripe-cli/stripe"
-brew "weaveworks/tap/eksctl"
-cask "1password-cli"
-cask "aws-vault-binary"
-cask "font-fira-code-nerd-font"
-cask "font-meslo-lg-nerd-font"
-cask "iterm2"
-cask "ngrok"
-cask "polypane"
+brew "kafka", restart_service: :changed
+brew "memcached", restart_service: :changed
+
+# ==============================================================================
+# GUI APPLICATIONS
+# ==============================================================================
+
+cask "iterm2"                      # Terminal emulator
+cask "1password-cli"               # Password manager CLI
+cask "font-fira-code-nerd-font"   # Nerd font for terminal/editors
+cask "font-meslo-lg-nerd-font"    # Alternative nerd font
+
+# ==============================================================================
+# VSCODE EXTENSIONS
+# ==============================================================================
+
 vscode "aaron-bond.better-comments"
 vscode "adpyke.codesnap"
 vscode "anthropic.claude-code"

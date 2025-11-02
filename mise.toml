@@ -1,0 +1,202 @@
+# ==============================================================================
+# Mise Configuration
+# ==============================================================================
+# Custom tasks and configurations for mise
+# https://mise.jdx.dev/tasks/
+
+# ==============================================================================
+# RAILS TASKS
+# ==============================================================================
+
+[tasks."rails:new"]
+description = "Create new Rails app with PostgreSQL and Tailwind CSS"
+run = """
+#!/usr/bin/env bash
+set -e
+
+echo "🚀 Rails App Generator"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+
+# Ask for app name
+read "app_name?App name: "
+if [[ -z "$app_name" ]]; then
+  echo "❌ Nome richiesto"
+  exit 1
+fi
+
+# Check if directory already exists
+if [[ -d "$app_name" ]]; then
+  echo "❌ Directory '$app_name' already exists"
+  exit 1
+fi
+
+echo ""
+echo "📦 Creating Rails app: $app_name"
+echo "   - Database: PostgreSQL"
+echo "   - CSS: Tailwind"
+echo "   - Skip: tests (use RSpec instead)"
+echo ""
+
+# Create Rails app
+rails new "$app_name" \\
+  --database=postgresql \\
+  --css=tailwind \\
+  --skip-test \\
+  --skip-jbuilder
+
+echo ""
+echo "✅ App created successfully!"
+echo ""
+echo "Next steps:"
+echo "  cd $app_name"
+echo "  rails db:create"
+echo "  rails server"
+echo ""
+"""
+
+[tasks."rails:api"]
+description = "Create new Rails API app with PostgreSQL"
+run = """
+#!/usr/bin/env bash
+set -e
+
+echo "🚀 Rails API Generator"
+echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+echo ""
+
+read "app_name?API name: "
+if [[ -z "$app_name" ]]; then
+  echo "❌ Nome richiesto"
+  exit 1
+fi
+
+if [[ -d "$app_name" ]]; then
+  echo "❌ Directory '$app_name' already exists"
+  exit 1
+fi
+
+echo ""
+echo "📦 Creating Rails API: $app_name"
+echo ""
+
+rails new "$app_name" \\
+  --api \\
+  --database=postgresql \\
+  --skip-test \\
+  --skip-jbuilder
+
+echo ""
+echo "✅ API created successfully!"
+echo ""
+echo "Next steps:"
+echo "  cd $app_name"
+echo "  rails db:create"
+echo "  rails server"
+echo ""
+"""
+
+# ==============================================================================
+# PROJECT TASKS
+# ==============================================================================
+
+[tasks.clean]
+description = "Clean temporary files and caches"
+run = """
+#!/usr/bin/env bash
+echo "🧹 Cleaning temporary files..."
+
+# Clean common temp files
+find . -name ".DS_Store" -delete 2>/dev/null || true
+find . -name "*.log" -type f -delete 2>/dev/null || true
+find . -name "tmp" -type d -exec rm -rf {} + 2>/dev/null || true
+
+# Clean Rails specific
+if [[ -f "Gemfile" ]]; then
+  echo "  Cleaning Rails tmp..."
+  rm -rf tmp/cache/* 2>/dev/null || true
+  rm -rf tmp/pids/* 2>/dev/null || true
+fi
+
+# Clean Node specific
+if [[ -f "package.json" ]]; then
+  echo "  Cleaning Node cache..."
+  rm -rf node_modules/.cache 2>/dev/null || true
+fi
+
+echo "✅ Cleanup complete"
+"""
+
+[tasks.update]
+description = "Update all dependencies"
+run = """
+#!/usr/bin/env bash
+set -e
+
+echo "📦 Updating dependencies..."
+
+# Update Homebrew
+if command -v brew &>/dev/null; then
+  echo "  Updating Homebrew..."
+  brew update && brew upgrade
+fi
+
+# Update Mise
+if command -v mise &>/dev/null; then
+  echo "  Updating Mise..."
+  mise self-update
+  mise upgrade
+fi
+
+# Update Bundler gems
+if [[ -f "Gemfile" ]]; then
+  echo "  Updating Ruby gems..."
+  bundle update
+fi
+
+# Update npm packages
+if [[ -f "package.json" ]]; then
+  echo "  Updating npm packages..."
+  npm update
+fi
+
+echo "✅ All dependencies updated"
+"""
+
+# ==============================================================================
+# DOCKER TASKS
+# ==============================================================================
+
+[tasks."docker:clean"]
+description = "Clean Docker containers and images"
+run = """
+#!/usr/bin/env bash
+echo "🐳 Cleaning Docker..."
+
+# Stop all containers
+docker stop $(docker ps -aq) 2>/dev/null || true
+
+# Remove all containers
+docker rm $(docker ps -aq) 2>/dev/null || true
+
+# Remove dangling images
+docker image prune -f
+
+echo "✅ Docker cleaned"
+"""
+
+[tasks."docker:reset"]
+description = "Reset Docker (remove everything)"
+run = """
+#!/usr/bin/env bash
+echo "⚠️  This will remove ALL Docker containers, images, and volumes"
+read "confirm?Continue? (y/N) "
+
+if [[ $confirm != [yY] ]]; then
+  echo "⊘ Cancelled"
+  exit 0
+fi
+
+docker system prune -a --volumes -f
+echo "✅ Docker reset complete"
+"""

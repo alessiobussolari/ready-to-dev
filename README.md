@@ -6,12 +6,13 @@ Fast and automated macOS development environment setup script. Get your Mac read
 
 This repository contains scripts to automatically configure a complete development environment on macOS, including:
 
-- **Homebrew** and 220+ packages
+- **Homebrew** with minimal core packages (dependencies auto-installed)
 - **Dotfiles** management with symlinks
 - **Mise** runtime version manager (Node, Ruby, Python)
 - **1Password SSH Agent** for secure key management
 - **Zinit** plugin manager + **Starship** prompt
-- **Database services** (PostgreSQL, Redis, MongoDB)
+- **Database services** (PostgreSQL, Redis, MongoDB, Kafka, Memcached)
+- **Optional tools** (30+ utilities, GUI apps, CLI tools)
 - **macOS settings** optimization
 
 ## Features
@@ -51,37 +52,57 @@ cd ready-to-dev
 
 ## What Gets Installed
 
-### 1. Homebrew Packages (via Brewfile)
+### 1. Core Packages (via Brewfile)
 
-The script installs 220+ packages including:
+The Brewfile installs only **explicitly requested packages**. Homebrew automatically handles all dependencies.
 
-**Languages & Runtimes:**
-- Node.js, Ruby, Python, Rust, Go
-- Mise (modern version manager)
-
-**Databases:**
-- PostgreSQL 14/15
-- Redis
-- MongoDB
-- Memcached
+**Core packages (~15):**
 
 **Development Tools:**
-- Git, LazyGit, Git-Delta
-- Docker, LazyDocker
-- Vim, Neovim
-- Tmux, Htop
+- `git` - Version control system
+- `starship` - Modern shell prompt
+- `asdf` - Runtime version manager (or use Mise instead)
 
-**CLI Utilities:**
-- bat, fzf, ripgrep
-- autojump, direnv
-- jq, yq, wget
-- Starship prompt
+**Databases & Message Queues:**
+- `redis` - In-memory data store
+- `mongodb-community` - MongoDB database
+- `kafka` - Message queue
+- `memcached` - Distributed memory cache
+- **PostgreSQL** - Installed via Postgres.app (not Homebrew, see Post-Installation)
 
-**Casks:**
-- 1Password CLI
-- iTerm2
-- Nerd Fonts (Fira Code, Meslo LG)
-- And more...
+**GUI Applications:**
+- `iterm2` - Terminal emulator
+- `1password-cli` - Password manager CLI
+- `font-fira-code-nerd-font` - Nerd font for terminal/editors
+- `font-meslo-lg-nerd-font` - Alternative nerd font
+
+**VSCode Extensions:**
+- ~35 extensions for Python, Ruby, Docker, Git, etc. (see Brewfile)
+
+**Note:**
+- Runtime versions (Node, Ruby, Python) are managed by **Mise** via `.tool-versions`
+- Homebrew automatically installs all required dependencies
+
+#### Optional Packages (via Brewfile.optional)
+
+During installation, you'll be prompted to install **30+ optional packages** one-by-one:
+
+**GUI Applications (7):**
+- Raycast, Rectangle, Postman, Docker Desktop, VSCode, Claude Code, Ngrok
+
+**CLI Tools (3):**
+- GitHub CLI (gh), Gemini CLI, Render CLI
+
+**Rails & Deployment (3):**
+- Heroku CLI, Stripe CLI, Puma-dev
+
+**AWS Tools (1):**
+- AWS Vault
+
+**Development Utilities (17):**
+- bat, tree, fzf, autojump, git-delta, lazygit, vim, htop, wget, jq, gnupg, httpie, ffmpeg, imagemagick, overmind, direnv
+
+All optional packages are defined in `Brewfile.optional`. You can choose which ones to install individually during setup.
 
 ### 2. Dotfiles
 
@@ -108,7 +129,55 @@ Managed via symlinks from `dotfiles/` directory:
 - Directory truncation
 - Execution time display
 
-### 4. Runtime Versions (via Mise)
+**Custom Aliases & Functions** (`.zsh_aliases`):
+
+*Rails:*
+- `rc` - Rails console
+- `rdm` / `rdr` / `rds` - Database migrate/rollback/seed
+- `rlog` - Tail development log
+- `rrf <query>` - Search routes
+
+*Git:*
+- `gcm "message"` - Quick commit
+- `gwip` - WIP commit
+- `gundo` - Undo last commit (with confirmation)
+
+*System:*
+- `mkcd <dir>` - Create directory and cd
+- `killport <port>` - Kill process on port (with confirmation)
+- `fcode` - Find file with fzf and open in VSCode
+
+*Database:*
+- `pgstart` / `pgstop` / `pgrestart` - PostgreSQL management
+- `redisstart` / `redisstop` / `rediscli` - Redis management
+- `mongostart` / `mongostop` - MongoDB management
+
+*Utilities:*
+- `weather` - Bologna weather (quick)
+- `weatherfull` - Bologna weather (detailed)
+- `weatherin <city>` - Weather for any city
+- `cpwd` - Copy current directory path
+- `randpass [length]` - Generate random password
+- `projects` / `personal` / `work` - Quick navigation
+
+*Ngrok:*
+- `ngrok3000` / `ngrok8080` / `ngrok8000` - Quick tunnels for common ports
+- `ngrok5173` - Vite dev server tunnel
+- `ngrok4200` - Angular dev server tunnel
+- `ngrokcustom <port> <subdomain>` - Custom subdomain (paid plan)
+
+### 4. Mise Tasks
+
+Custom tasks defined in `mise.toml`:
+
+- **`mise run rails:new`** - Interactive Rails app generator (PostgreSQL + Tailwind)
+- **`mise run rails:api`** - Interactive Rails API generator (PostgreSQL)
+- **`mise run clean`** - Clean temporary files and caches
+- **`mise run update`** - Update all dependencies (Homebrew, Mise, Bundler, npm)
+- **`mise run docker:clean`** - Clean Docker containers and images
+- **`mise run docker:reset`** - Complete Docker reset
+
+### 5. Runtime Versions (via Mise)
 
 From `.tool-versions`:
 ```
@@ -179,7 +248,35 @@ You can also run scripts individually:
 
 ## Post-Installation
 
-### 1. Configure 1Password SSH Agent
+### 1. Install Postgres.app
+
+PostgreSQL is managed via [Postgres.app](https://postgresapp.com/) instead of Homebrew for better version management and GUI control.
+
+**Download and Install:**
+
+1. Download Postgres.app:
+   ```bash
+   # Download the latest version with PostgreSQL 13-18
+   curl -L -O https://github.com/PostgresApp/PostgresApp/releases/download/v2.9/Postgres-2.9-13-14-15-16-17-18.dmg
+   ```
+
+2. Open the `.dmg` file and drag Postgres.app to your Applications folder
+
+3. Launch Postgres.app and click "Initialize" to create a new server
+
+4. Add PostgreSQL CLI tools to your PATH (already configured in `.zshrc`):
+   ```bash
+   # This is already in your .zshrc
+   export PATH="/Applications/Postgres.app/Contents/Versions/latest/bin:$PATH"
+   ```
+
+**Why Postgres.app?**
+- 🎯 **Multiple versions**: Run PostgreSQL 13, 14, 15, 16, 17, 18 simultaneously
+- 🖥️ **GUI management**: Easy start/stop/restart with menu bar app
+- 📦 **Self-contained**: No conflicts with Homebrew or system packages
+- 🔧 **Zero configuration**: Works out of the box
+
+### 2. Configure 1Password SSH Agent
 
 1. Open 1Password app
 2. Go to **Settings > Developer**
@@ -188,14 +285,14 @@ You can also run scripts individually:
    - Generate new SSH key in 1Password, or
    - Import existing keys
 
-### 2. Configure Git Signing Key
+### 3. Configure Git Signing Key
 
 ```bash
 # Set your SSH signing key from 1Password
 git config --global user.signingkey "ssh-ed25519 AAAA..."
 ```
 
-### 3. Load Secrets from 1Password
+### 4. Load Secrets from 1Password
 
 Edit `~/.zshrc` and add your secrets:
 
@@ -205,7 +302,7 @@ export GEMINI_API_KEY=$(op_load "op://Private/Gemini API/credential")
 export GOOGLE_CLOUD_PROJECT=$(op_load "op://Private/Google Cloud/project-id")
 ```
 
-### 4. Restart Your Shell
+### 5. Restart Your Shell
 
 ```bash
 source ~/.zshrc
@@ -228,10 +325,35 @@ Mise data directory is configured separately for each architecture:
 
 ### Update Brewfile
 
-To update the Brewfile with your current packages:
+The Brewfile follows a **minimal approach**: it only includes explicitly requested packages, letting Homebrew handle dependencies automatically.
+
+To add a new core package:
 
 ```bash
-brew bundle dump --file=Brewfile --force
+# Edit Brewfile and add the package
+echo 'brew "package-name"' >> Brewfile
+
+# Install it
+brew bundle install --file=Brewfile
+```
+
+### Add/Remove Optional Applications
+
+Edit `Brewfile.optional` to add or remove applications and tools:
+
+```ruby
+# Add a new optional cask (GUI app)
+cask "your-app-name"
+
+# Add a new optional brew (CLI tool)
+brew "your-cli-tool"
+```
+
+Then update the descriptions in `scripts/01-homebrew.sh` in the `OPTIONAL_PACKAGES` array:
+
+```bash
+"your-app-name|cask|Description of your app"
+"your-cli-tool|brew|Description of your CLI tool"
 ```
 
 ### Modify Dotfiles
@@ -310,11 +432,14 @@ brew services restart postgresql@15
 ```
 ready-to-dev/
 ├── setup.sh              # Main interactive setup script
-├── Brewfile              # Homebrew packages
+├── Brewfile              # Homebrew packages (required)
+├── Brewfile.optional     # Optional GUI applications
+├── mise.toml             # Mise tasks configuration
 ├── .tool-versions        # Mise runtime versions
 ├── README.md            # This file
 ├── dotfiles/
 │   ├── .zshrc           # Zsh config (Zinit + integrations)
+│   ├── .zsh_aliases     # Custom aliases and functions
 │   ├── .gitconfig       # Git configuration
 │   ├── .gitignore_global
 │   ├── starship.toml    # Starship prompt config

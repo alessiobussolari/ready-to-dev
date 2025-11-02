@@ -1,0 +1,143 @@
+# ==============================================================================
+# Optional Applications & Tools
+# ==============================================================================
+# These applications and tools will be presented one-by-one during setup
+# You can choose to install each individually
+
+# ==============================================================================
+# GUI Applications (casks)
+# ==============================================================================
+
+# Raycast - Spotlight replacement with powerful features
+# https://www.raycast.com/
+cask "raycast"
+
+# Rectangle - Window management tool
+# https://rectangleapp.com/
+cask "rectangle"
+
+# Postman - API development and testing platform
+# https://www.postman.com/
+cask "postman"
+
+# Docker Desktop - Container platform
+# https://www.docker.com/products/docker-desktop
+cask "docker"
+
+# Visual Studio Code - Code editor
+# https://code.visualstudio.com/
+cask "visual-studio-code"
+
+# Claude Code - Anthropic's CLI for Claude
+# https://github.com/anthropics/claude-code
+cask "claude-code"
+
+# Ngrok - Secure tunnels to localhost for testing webhooks
+# https://ngrok.com/
+cask "ngrok"
+
+# ==============================================================================
+# CLI Tools (brews)
+# ==============================================================================
+
+# GitHub CLI - Official GitHub command-line tool
+# https://cli.github.com/
+brew "gh"
+
+# Gemini CLI - Google Gemini AI command-line interface
+brew "gemini-cli"
+
+# Render CLI - Deploy and manage apps on Render
+# https://render.com/
+brew "render"
+
+# ==============================================================================
+# Rails & Deployment Tools
+# ==============================================================================
+
+# Heroku CLI - Deploy and manage Heroku applications
+# https://devcenter.heroku.com/articles/heroku-cli
+tap "heroku/brew"
+brew "heroku/brew/heroku"
+
+# Stripe CLI - Test Stripe webhooks and payments locally
+# https://stripe.com/docs/stripe-cli
+tap "stripe/stripe-cli"
+brew "stripe/stripe-cli/stripe"
+
+# Puma-dev - Rack app server with .test domain support
+# https://github.com/puma/puma-dev
+tap "puma/puma"
+brew "puma/puma/puma-dev"
+
+# ==============================================================================
+# AWS Tools
+# ==============================================================================
+
+# AWS Vault - Securely store and access AWS credentials
+# https://github.com/99designs/aws-vault
+cask "aws-vault-binary"
+
+# ==============================================================================
+# Development Utility Tools
+# ==============================================================================
+
+# bat - Cat clone with syntax highlighting and Git integration
+# https://github.com/sharkdp/bat
+brew "bat"
+
+# tree - Display directory tree structure
+brew "tree"
+
+# fzf - Command-line fuzzy finder
+# https://github.com/junegunn/fzf
+brew "fzf"
+
+# autojump - Quick navigation to frequently used directories
+# https://github.com/wting/autojump
+brew "autojump"
+
+# git-delta - Better git diff viewer
+# https://github.com/dandavison/delta
+brew "git-delta"
+
+# lazygit - Simple terminal UI for git commands
+# https://github.com/jesseduffield/lazygit
+brew "lazygit"
+
+# vim - Vi IMproved text editor
+brew "vim"
+
+# htop - Interactive process viewer
+# https://htop.dev/
+brew "htop"
+
+# wget - Internet file retriever
+brew "wget"
+
+# jq - JSON processor
+# https://stedolan.github.io/jq/
+brew "jq"
+
+# gnupg - GNU Privacy Guard
+brew "gnupg"
+
+# httpie - User-friendly HTTP client
+# https://httpie.io/
+brew "httpie"
+
+# ffmpeg - Audio/video processing tools
+# https://ffmpeg.org/
+brew "ffmpeg"
+
+# imagemagick - Image manipulation tools
+# https://imagemagick.org/
+brew "imagemagick"
+
+# overmind - Process manager for Procfile-based applications
+# https://github.com/DarthSim/overmind
+brew "overmind"
+
+# direnv - Environment switcher for shell
+# https://direnv.net/
+brew "direnv"
