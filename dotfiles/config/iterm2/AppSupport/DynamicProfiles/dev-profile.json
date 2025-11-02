@@ -1,0 +1,44 @@
+{
+  "Profiles": [
+    {
+      "Name": "Development",
+      "Guid": "dev-profile-guid",
+      "Dynamic Profile Parent Name": "Default",
+      "Status Bar Enabled": true,
+      "Status Bar Layout": {
+        "components": [
+          {
+            "class": "iTermStatusBarCPUUtilizationComponent",
+            "configuration": {
+              "knobs": {
+                "base: priority": 5,
+                "base: compression resistance": 1
+              }
+            }
+          },
+          {
+            "class": "iTermStatusBarMemoryUtilizationComponent"
+          },
+          {
+            "class": "iTermStatusBarNetworkUtilizationComponent"
+          },
+          {
+            "class": "iTermStatusBarClockComponent",
+            "configuration": {
+              "knobs": {
+                "format": "M/d h:mm a"
+              }
+            }
+          },
+          {
+            "class": "iTermStatusBarBatteryComponent"
+          }
+        ],
+        "advanced configuration": {
+          "font": ".AppleSystemUIFont 12",
+          "algorithm": 0
+        }
+      }
+    }
+  ]
+}

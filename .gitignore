@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# iTerm2 runtime files
+dotfiles/config/iterm2/AppSupport/*.sqlite*
+dotfiles/config/iterm2/AppSupport/chatdb-lock
+dotfiles/config/iterm2/AppSupport/log.*.txt
+dotfiles/config/iterm2/AppSupport/iterm2-daemon-*.socket*
+dotfiles/config/iterm2/AppSupport/private/
+dotfiles/config/iterm2/AppSupport/SavedState/
+dotfiles/config/iterm2/sockets/
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# Local env files
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
